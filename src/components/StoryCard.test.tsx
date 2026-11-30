@@ -40,18 +40,16 @@ const renderCard = (props: Partial<Parameters<typeof StoryCard>[0]> = {}) =>
 describe("StoryCard", () => {
   it("links the headline to the story page and shows the source and time", () => {
     renderCard();
-    expect(screen.getByRole("link", { name: "OpenAI ships a new model" })).toHaveAttribute("href", `/news/${story.id}`);
+    expect(screen.getByRole("link", { name: "OpenAI ships a new model" })).toHaveAttribute("href", `/article/${story.id}`);
     expect(screen.getByText("OpenAI News")).toBeInTheDocument();
     expect(screen.getByText("2h ago")).toBeInTheDocument();
     expect(screen.getByText("A short description.")).toBeInTheDocument();
   });
 
-  it("opens the publisher in a new tab safely", () => {
+  it("opens the internal article page; the publisher link is available on that page", () => {
     renderCard();
-    const ext = screen.getByRole("link", { name: /read at openai news/i });
-    expect(ext).toHaveAttribute("href", "https://openai.com/index/new-model");
-    expect(ext).toHaveAttribute("target", "_blank");
-    expect(ext).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByRole("link", { name: "OpenAI ships a new model" })).toHaveAttribute("href", `/article/${story.id}`);
+    expect(screen.queryByRole("link", { name: /read at openai news/i })).toBeNull();
   });
 
   it("shows topic chips linking to filtered search, and the publisher image", () => {

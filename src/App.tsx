@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { HelmetProvider } from "react-helmet-async";
@@ -19,6 +19,11 @@ const SourceFeed = lazy(() => import("@/pages/SourceFeed"));
 const About = lazy(() => import("@/pages/About"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
+function LegacyNewsRoute() {
+  const { id } = useParams();
+  return <Navigate to={id ? `/article/${id}` : "/"} replace />;
+}
+
 
 export default function App() {
   return (
@@ -33,7 +38,8 @@ export default function App() {
                   <Routes>
                     <Route element={<Layout />}>
                       <Route index element={<Home />} />
-                      <Route path="news/:id" element={<Story />} />
+                      <Route path="article/:id" element={<Story />} />
+                      <Route path="news/:id" element={<LegacyNewsRoute />} />
                       <Route path="search" element={<Search />} />
                       <Route path="sources" element={<Sources />} />
                       <Route path="sources/:slug" element={<SourceFeed />} />

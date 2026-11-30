@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ExternalLink, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import type { StoryWithSources } from "@/types/news";
 import { SourceFavicon } from "@/components/SourceFavicon";
 import { TimeAgo } from "@/components/TimeAgo";
@@ -31,7 +31,7 @@ export function StoryCard({ story, query }: { story: StoryWithSources; query?: s
         </div>
         <h3 className="line-clamp-3 text-base font-semibold leading-snug tracking-tight sm:text-lg">
           {/* The whole card is clickable via this stretched link. */}
-          <Link to={`/news/${story.id}`} className="after:absolute after:inset-0 after:rounded-lg focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link to={`/article/${story.id}`} className="after:absolute after:inset-0 after:rounded-lg focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             <Highlight text={story.headline} query={query} />
           </Link>
         </h3>
@@ -51,18 +51,6 @@ export function StoryCard({ story, query }: { story: StoryWithSources; query?: s
         src={story.image_url}
         className="hidden h-20 w-32 shrink-0 self-center rounded-md sm:block md:h-24 md:w-40"
       />
-      {primary && (
-        <a
-          href={primary.original_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative z-10 -mr-1 -mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label={`Read at ${primary.source_name} (opens in new tab)`}
-          title={`Read at ${primary.source_name}`}
-        >
-          <ExternalLink className="h-4 w-4" />
-        </a>
-      )}
     </article>
   );
 }
