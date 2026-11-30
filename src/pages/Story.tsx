@@ -53,7 +53,7 @@ export default function Story() {
     enabled: missing,
   });
   useEffect(() => {
-    if (redirect.data) navigate(`/news/${redirect.data}`, { replace: true });
+    if (redirect.data) navigate(`/article/${redirect.data}`, { replace: true });
   }, [redirect.data, navigate]);
 
   if (isPending) {
@@ -73,7 +73,7 @@ export default function Story() {
   if (!story) return <NotFound title="This story isn't available" message="It may have been removed or the link is incorrect." />;
 
   const primary = story.sources[0];
-  const url = `https://news.therama.dev/news/${story.id}`;
+  const url = `https://news.therama.dev/article/${story.id}`;
   const share = async () => {
     if (navigator.share) {
       try { await navigator.share({ title: story.headline, url }); } catch { /* cancelled */ }
@@ -89,7 +89,7 @@ export default function Story() {
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Seo title={story.headline} description={story.description} path={`/news/${story.id}`} />
+      <Seo title={story.headline} description={story.summary ?? story.description} path={`/article/${story.id}`} image={story.image_url} />
       <button onClick={back} className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to news
       </button>
@@ -112,7 +112,7 @@ export default function Story() {
 
       {story.image_url && (
         <figure className="mt-6">
-          <StoryImage src={story.image_url} eager className="aspect-video w-full rounded-lg" />
+          <StoryImage src={story.image_url} alt={story.headline} eager className="aspect-video w-full rounded-lg" />
           <figcaption className="mt-2 text-xs text-muted-foreground">Image: {story.image_attribution ?? primarySourceName(story)}</figcaption>
         </figure>
       )}
@@ -151,7 +151,7 @@ export default function Story() {
         <div className="mt-8">
           <Button asChild size="lg" className="w-full sm:w-auto">
             <a href={primary.original_url} target="_blank" rel="noopener noreferrer">
-              Read the full story at {primary.source_name}
+              Read the original article at {primary.source_name}
               <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
               <span className="sr-only"> (opens in new tab)</span>
             </a>
