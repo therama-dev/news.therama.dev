@@ -37,7 +37,7 @@ src/
 | Route | Page |
 |---|---|
 | `/` | Latest stories grouped by day, with publisher thumbnails and topic chips; infinite scroll; "New stories" pill |
-| `/article/:id` | Story with its AI summary, original publisher link(s) and "More from source" |
+| `/news/:id` | Story with its publisher link(s) and "More from source" |
 | `/search?q=&range=&from=&to=&company=&tool=&category=` | Full-text search with time and topic filters (shareable URLs; topic chips link here) |
 | `/sources`, `/sources/:slug` | Publishers and their stories |
 | `/about` | About and attribution, with social links from `static.social_links` |
@@ -48,7 +48,7 @@ src/
 - **Feed order:** sorted by `first_published_at`, the publisher's publication time.
 - **Time zone:** all dates show in IST (Asia/Kolkata) by default. The clock picker in the header switches to UTC, the reader's local time or any zone; the choice is kept in `localStorage` (`news-timezone`).
 - **Images:** publisher-hosted (`image_url` from the API), loaded with `referrerpolicy=no-referrer`; hidden if they fail to load.
-- **Old story links:** `/news/:id` redirects to `/article/:id`; an old link to a story that was merged still follows `v_story_redirects` if one applies.
+- **Old merged-story links:** stories are no longer merged; an old `/news/:id` of a previously merged story still redirects through `v_story_redirects` if one applies.
 - **Backend availability:** the backend runs on a home server and can be briefly offline. Pages then show a retry panel.
 - **Feature flags** (`src/config/features.ts`): topic chips and filters are on; top stories and story-type badges stay off until the backend fills that data. AI summaries appear automatically once the `summary` field is populated.
 

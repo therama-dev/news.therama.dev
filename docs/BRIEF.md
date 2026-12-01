@@ -64,7 +64,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | uuid | Permanent id. Page URL is `/article/:id` |
+| `id` | uuid | Permanent id. Page URL is `/news/:id` |
 | `headline` | string | Always present |
 | `description` | string \| null | Plain text, ≤ ~400 chars today, occasionally null (hide when null) |
 | `summary` | string \| null | AI summary. **Null today**, so render only when present |
@@ -202,7 +202,7 @@ export async function fetchBySource(domain: string, offset = 0) {
 | Route | Page | Purpose |
 |---|---|---|
 | `/` | Home feed | Latest stories, grouped by day, infinite scroll |
-| `/article/:id` | Story | One story with its AI summary and publisher link(s) |
+| `/news/:id` | Story | One story with its publisher link(s) |
 | `/search?q=&from=&to=` | Search | Full-text search; query string is the source of truth (shareable URLs) |
 | `/sources` | Sources | Grid of publishers (from the config in §7.1) |
 | `/sources/:slug` | Source feed | Stories from one publisher |
@@ -241,7 +241,7 @@ Sources with no stories yet just show an empty state on their page.
 
 - **Page heading:** "Latest AI news", with a subtle line underneath: "Updated continuously from N sources". N is `SOURCES.length`.
 - **Day groups:** stories are grouped by the reader's local day of `first_published_at`, with sticky group labels: "Today", "Yesterday", then "Thu, 19 Nov".
-- **Story card** (the whole card links to `/article/:id`):
+- **Story card** (the whole card links to `/news/:id`):
   - top row: source favicon (16 px) + `source_name` · relative time ("3h ago"; the absolute time shows in a tooltip and the `<time dateTime>` attribute);
   - headline: `text-lg font-semibold`, at most 3 lines;
   - description: muted, 2 lines, clamped; hidden when null;
@@ -251,7 +251,7 @@ Sources with no stories yet just show an empty state on their page.
 - **New stories:** every 2 minutes, check whether there's a story newer than the first one shown. If there is, show a pill "New stories ↑" that refetches and scrolls to the top.
 - **Right rail (lg+):** a "Sources" list (favicon + name, linking to the source page) and an "About" blurb.
 
-### 7.4 Story page (`/article/:id`)
+### 7.4 Story page (`/news/:id`)
 
 - **Breadcrumb:** "← Back to news". Use history back when the reader came from the site, otherwise link to `/`.
 - **Top:** source chip(s) with favicon and name, then the publisher date ("20 Nov 2026, 9:58 PM IST") and a relative time.
@@ -342,7 +342,7 @@ Build the taxonomy hooks and components now (chips under the headline, filter dr
 - **SEO:**
   - per-page `<title>` and meta description via Helmet;
   - Open Graph `og:title` and `og:description`;
-  - a canonical URL `https://news.therama.dev/article/:id`;
+  - a canonical URL `https://news.therama.dev/news/:id`;
   - `robots` allowed.
 - **Times:**
   - display in the reader's timezone;
@@ -367,7 +367,7 @@ Build the taxonomy hooks and components now (chips under the headline, filter dr
 - the external button opens the publisher in a new tab without navigating the app.
 
 **Phase 3: story page**
-> Build `/article/:id` as in §7.4, with the not-found state, share, and "More from source".
+> Build `/news/:id` as in §7.4, with the not-found state, share, and "More from source".
 
 *Accept when:*
 - clicking a card opens the page with the correct headline, source and date;
