@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, attachSources, buildNewsUrl, fetchFeedPage, fetchRedirect, fetchSocialLinks, fetchStory, searchStories } from "@/lib/api";
+import { ApiError, attachSources, buildNewsUrl, fetchAnalytics, fetchFeedPage, fetchRedirect, fetchSocialLinks, fetchStory, searchStories } from "@/lib/api";
 import type { Story, StorySource } from "@/types/news";
 
 const story = (id: string, t: string | null): Story => ({
@@ -104,5 +104,14 @@ describe("fetchSocialLinks", () => {
     expect(decodeURIComponent(url)).toContain("is_active=eq.true");
     expect(decodeURIComponent(url)).toContain("order=sort_order.asc");
     expect(links.map((l) => l.display_name)).toEqual(["GitHub"]);
+  });
+});
+
+describe("fetchAnalytics", () => {
+  it("requests /v1/analytics with days parameter", async () => {
+    const f = mockFetch({ days: 7, totals: { stories: 10 } });
+    const res = await fetchAnalytics(7);
+    expect(f.mock.calls[0][0]).toBe("https://news-api.therama.dev/v1/analytics?days=7");
+    expect(res.days).toBe(7);
   });
 });

@@ -16,6 +16,7 @@ const Story = lazy(() => import("@/pages/Story"));
 const Search = lazy(() => import("@/pages/Search"));
 const Sources = lazy(() => import("@/pages/Sources"));
 const SourceFeed = lazy(() => import("@/pages/SourceFeed"));
+const Analytics = lazy(() => import("@/pages/Analytics"));
 const About = lazy(() => import("@/pages/About"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -37,6 +38,7 @@ export default function App() {
                       <Route path="search" element={<Search />} />
                       <Route path="sources" element={<Sources />} />
                       <Route path="sources/:slug" element={<SourceFeed />} />
+                      <Route path="analytics" element={<Analytics />} />
                       <Route path="about" element={<About />} />
                       <Route path="*" element={<NotFound />} />
                     </Route>

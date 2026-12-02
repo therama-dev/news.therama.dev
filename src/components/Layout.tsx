@@ -50,6 +50,7 @@ export function Layout() {
           <SearchBox ref={searchRef} className="mx-auto hidden w-full max-w-md md:block" />
           <nav aria-label="Main" className="ml-auto flex items-center md:ml-0">
             <NavLink to="/sources" className={navClass}>Sources</NavLink>
+            <NavLink to="/analytics" className={navClass}>Analytics</NavLink>
             <NavLink to="/about" className={cn(navClass({ isActive: false }), "hidden sm:inline-flex")}>About</NavLink>
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
               <SheetTrigger asChild>
@@ -80,6 +81,7 @@ export function Layout() {
           </p>
           <nav aria-label="Footer" className="flex gap-4">
             <Link to="/sources" className="hover:text-foreground">Sources</Link>
+            <Link to="/analytics" className="hover:text-foreground">Analytics</Link>
             <Link to="/about" className="hover:text-foreground">About</Link>
           </nav>
         </div>

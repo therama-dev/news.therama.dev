@@ -150,6 +150,33 @@ export async function fetchBySource(domain: string, offset = 0, limit = PAGE_SIZ
   );
 }
 
+export interface AnalyticsData {
+  days: number;
+  totals: {
+    stories: number;
+    articles: number;
+    sources: number;
+    companies: number;
+    tools: number;
+    categories: number;
+    summarized: number;
+    stories_24h: number;
+    stories_7d: number;
+  };
+  daily: { date: string; count: number }[];
+  by_story_type: { story_type: string; count: number }[];
+  top_sources: { source_name: string; source_domain: string; count: number }[];
+  top_companies: TaxonomyItem[];
+  top_tools: TaxonomyItem[];
+  top_categories: TaxonomyItem[];
+  by_summary_model: { model: string; count: number }[];
+}
+
+/** Public aggregate analytics for the Analytics tab. */
+export async function fetchAnalytics(days = 30, signal?: AbortSignal): Promise<AnalyticsData> {
+  return getNews<AnalyticsData>("/v1/analytics", { days }, signal);
+}
+
 /** Row of static.social_links (shared reference data, also used by portfolio.therama.dev). */
 export interface SocialLink {
   id: string;
