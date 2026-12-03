@@ -3,9 +3,7 @@
 import type { FeedCursor, Story, StorySource, StoryTag, StoryWithSources, TaxonomyItem } from "@/types/news";
 
 export const NEWS_API_URL = ((import.meta.env.VITE_NEWS_API_URL as string | undefined) || "https://news-api.therama.dev").replace(/\/$/, "");
-export const STATIC_API_URL = ((import.meta.env.VITE_SUPABASE_URL as string | undefined) || "https://api-v3.therama.dev").replace(/\/$/, "");
-export const STATIC_API_KEY =
-  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) || "sb_publishable_TvfycUXoZ1whU1e-L8qhH-_PwN2YmxB";
+export const APPS_API_URL = ((import.meta.env.VITE_APPS_API_URL as string | undefined) || "https://apps-api.therama.dev").replace(/\/$/, "");
 
 export const PAGE_SIZE = 20;
 
@@ -186,13 +184,8 @@ export interface SocialLink {
   sort_order: number;
 }
 
-/** Active social links from the shared "static" schema, in display order. */
+/** Active social links from apps-api.therama.dev, in display order. */
 export async function fetchSocialLinks(signal?: AbortSignal): Promise<SocialLink[]> {
-  const qs = "select=id%2Cplatform%2Curl%2Cdisplay_name%2Csort_order&is_active=eq.true&order=sort_order.asc";
-  const rows = await request<SocialLink[]>(
-    `${STATIC_API_URL}/rest/v1/social_links?${qs}`,
-    { headers: { apikey: STATIC_API_KEY, "Accept-Profile": "static" } },
-    signal,
-  );
+  const rows = await request<SocialLink[]>(`${APPS_API_URL}/v1/social-links`, {}, signal);
   return rows.filter((r) => /^https?:\/\//i.test(r.url));
 }
