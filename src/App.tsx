@@ -11,6 +11,7 @@ import { StoryListSkeleton } from "@/components/StoryCard";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Home from "@/pages/Home";
 
 const Story = lazy(() => import("@/pages/Story"));
@@ -26,6 +27,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <VercelAnalytics />
+      <SpeedInsights />
       <HelmetProvider>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TimeZoneProvider>
