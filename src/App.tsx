@@ -10,6 +10,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { StoryListSkeleton } from "@/components/StoryCard";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import Home from "@/pages/Home";
 
 const Story = lazy(() => import("@/pages/Story"));
@@ -24,6 +25,7 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 export default function App() {
   return (
     <ErrorBoundary>
+      <VercelAnalytics />
       <HelmetProvider>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TimeZoneProvider>
